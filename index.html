@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For You 💖</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-pink: #ff4da6;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(-45deg, #1a001a, #2d002d, #4d004d, #000000);
+            background-size: 400% 400%;
+            animation: gradientMove 15s ease infinite;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .particle {
+            position: absolute;
+            pointer-events: none;
+            animation: floatUp linear forwards;
+            z-index: 1;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(110vh) scale(0.5); opacity: 0; }
+            50% { opacity: 0.8; }
+            100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+        }
+
+        .container {
+            width: 85%;
+            max-width: 400px;
+            z-index: 10;
+        }
+
+        .screen { display: none; flex-direction: column; align-items: center; animation: zoomIn 0.6s ease; }
+        .active { display: flex; }
+
+        @keyframes zoomIn { from { opacity: 0; transform: scale(0.8); } to { opacity: 1; transform: scale(1); } }
+
+        h1 { font-family: 'Dancing Script', cursive; font-size: 42px; color: var(--primary-pink); text-shadow: 0 0 15px rgba(255, 77, 166, 0.5); }
+        
+        .card {
+            background: var(--glass);
+            backdrop-filter: blur(15px);
+            padding: 30px;
+            border-radius: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+            margin-top: 20px;
+        }
+
+        .btn {
+            background: var(--primary-pink);
+            border: none;
+            padding: 14px 35px;
+            color: white;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 16px;
+            cursor: pointer;
+            margin-top: 25px;
+            box-shadow: 0 5px 20px rgba(255, 77, 166, 0.5);
+        }
+
+        .progress-container { width: 100%; background: rgba(255,255,255,0.1); height: 14px; border-radius: 20px; margin: 25px 0; overflow: hidden; border: 1px solid rgba(255,255,255,0.1); }
+        .progress-bar { width: 0%; height: 100%; background: linear-gradient(90deg, #ff4da6, #ff85c2); transition: 0.1s linear; }
+
+        .tap-card {
+            background: rgba(255, 255, 255, 0.05);
+            margin: 12px 0;
+            padding: 18px;
+            border-radius: 15px;
+            cursor: pointer;
+            border: 1px solid rgba(255, 77, 166, 0.3);
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="mySong">
+        <source src="music.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="particles"></div>
+
+    <div class="container">
+        <div id="s1" class="screen active">
+            <img src="https://media.tenor.com/7p_RkM-I02gAAAAi/bear-cute.gif" style="width: 120px;" alt="Teddy">
+            <h1>Hey Cutiepie...</h1>
+            <p>I have something special for you.</p>
+            <button class="btn" onclick="startEverything()">What? 🥺</button>
+        </div>
+
+        <div id="s2" class="screen">
+            <p>Measuring your cuteness... ⏳</p>
+            <h2 id="percent" style="font-size: 65px; margin: 10px 0; font-style: italic;">0%</h2>
+            <div class="progress-container"><div id="bar" class="progress-bar"></div></div>
+            <p id="warning" style="color: #ff85c2; font-weight: bold; visibility: hidden;">⚠️ WARNING: TOO CUTE TO HANDLE!</p>
+            <button id="next2" class="btn" style="display: none;" onclick="showScreen(3)">Continue →</button>
+        </div>
+
+        <div id="s3" class="screen">
+            <h1>A little note...</h1>
+            <div class="card" style="background: white; color: #1a001a;">
+                <p style="font-size: 18px;"><b>I'm really sorry, my love.</b></p>
+                <p>I accidentally upset the most precious person in my life — <b>YOU</b>. 🥺</p>
+                <p>Please forgive me. I promise I didn't mean to hurt you. 💖</p>
+            </div>
+            <button class="btn" onclick="showScreen(4)">Click for surprises 💌</button>
+        </div>
+
+        <div id="s4" class="screen">
+            <h2 style="font-family: 'Dancing Script';">Tap each one...</h2>
+            <div class="tap-card" onclick="this.innerText='I\'m sorry if I annoyed you... 😔'">Reveal Message 1</div>
+            <div class="tap-card" onclick="this.innerText='I\'m really sorry if I disturbed you... 😭'">Reveal Message 2</div>
+            <div class="tap-card" onclick="this.innerText='Song for you: Taaron Se 🌸✨'">Reveal Message 3</div>
+            <button class="btn" onclick="showScreen(5)">One last thing...</button>
+        </div>
+
+        <div id="s5" class="screen">
+            <img src="https://media.tenor.com/uG9XNbgvUfQAAAAi/sad-bear.gif" style="width: 150px;" alt="Teddy">
+            <h1>Maan jao na?</h1>
+            <p>I promise to make it up to you! ❤️</p>
+            <button class="btn" style="background: #2ecc71; width: 100%;" onclick="alert('Yay! Thank you my love! ❤️✨')">YES, I FORGIVE YOU! 💖</button>
+        </div>
+    </div>
+
+    <script>
+        const song = document.getElementById("mySong");
+
+        function startEverything() {
+            // Music Play karna
+            song.play().catch(e => console.log("Music error: ", e));
+            // Next screen par jaana
+            showScreen(2);
+        }
+
+        function createParticle() {
+            const p = document.createElement('div');
+            p.classList.add('particle');
+            const types = ['❤️', '✨', '⭐', '💖'];
+            p.innerHTML = types[Math.floor(Math.random() * types.length)];
+            p.style.left = Math.random() * 100 + 'vw';
+            p.style.fontSize = (Math.random() * 15 + 10) + 'px';
+            p.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            document.getElementById('particles').appendChild(p);
+            setTimeout(() => { p.remove(); }, 6000);
+        }
+        setInterval(createParticle, 250);
+
+        function showScreen(num) {
+            document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+            document.getElementById('s' + num).classList.add('active');
+
+            if(num === 2) {
+                let w = 0;
+                let int = setInterval(() => {
+                    if(w >= 120) {
+                        clearInterval(int);
+                        document.getElementById('warning').style.visibility = 'visible';
+                        document.getElementById('next2').style.display = 'block';
+                    } else {
+                        w++;
+                        document.getElementById('percent').innerText = w + '%';
+                        if(w <= 100) document.getElementById('bar').style.width = w + '%';
+                    }
+                }, 35);
+            }
+        }
+    </script>
+</body>
+</html>
